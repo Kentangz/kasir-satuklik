@@ -21,7 +21,6 @@
         .animate-modal-appear {
             animation: modal-appear 0.3s ease-out forwards;
         }
-
     </style>
 
     @livewire('pos')
@@ -41,6 +40,28 @@
                 }
             }
         }
+        // Simple toast system
+        window.__toasts = [];
+        window.showToast = function(message, type = 'success') {
+            const id = Date.now() + Math.random();
+            const toast = {
+                id,
+                message,
+                type
+            };
+            window.__toasts.push(toast);
+            const container = document.getElementById('toast-container');
+            if (container) {
+                const el = document.createElement('div');
+                el.className = `pointer-events-auto mb-2 px-3 py-2 rounded-lg shadow text-sm text-white ${type==='success' ? 'bg-green-600' : (type==='error' ? 'bg-red-600' : 'bg-gray-800')}`;
+                el.textContent = message;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.classList.add('opacity-0');
+                    setTimeout(() => el.remove(), 200);
+                }, 2000);
+            }
+        }
     </script>
 
     {{-- Script untuk handle printer --}}
@@ -48,5 +69,8 @@
 
     {{-- Script untuk Layar Fullscreen --}}
     <script src="{{ asset('js/full-screen.js') }}"></script>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[60] flex flex-col items-end pointer-events-none"></div>
 
 </x-filament-panels::page>

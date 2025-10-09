@@ -40,7 +40,7 @@
                                     id="barcode"
                                     class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 text-gray-900 dark:text-white focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-400/60 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 transition-all duration-200">
                             </div>
-                            <x-filament::button x-data="{hover:false}" x-on:click="$dispatch('toggle-scanner')" x-on:mouseenter="hover=true" x-on:mouseleave="hover=false"
+                            <x-filament::button x-data="{hover:false}" x-on:click="$dispatch('toggle-scanner'); showToast('Scanner dibuka','success')" x-on:mouseenter="hover=true" x-on:mouseleave="hover=false"
                                 class="relative px-4 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-green-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800"
                                 aria-label="Toggle Scanner (S)">
                                 <img src="{{ asset('images/qrcode-scan.svg') }}" class="w-6 h-6" />
@@ -48,7 +48,7 @@
                                     Toggle Scanner (S)
                                 </span>
                             </x-filament::button>
-                            <x-filament::button id="connect-button" x-data="{hover:false}" x-on:mouseenter="hover=true" x-on:mouseleave="hover=false"
+                            <x-filament::button id="connect-button" x-data="{hover:false}" x-on:mouseenter="hover=true" x-on:mouseleave="hover=false" x-on:click="showToast('Mencoba koneksi printer','success')"
                                 class="relative px-4 py-3 bg-blue-500 hover:bg-blue-400 text-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800"
                                 aria-label="Connect Printer (P)">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
@@ -144,7 +144,10 @@
                 <div class="flex items-center justify-between mb-6">
                     <h2 class="text-xl font-bold text-gray-800 dark:text-white">Keranjang</h2>
                     <button wire:click="resetOrder"
-                        class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800">
+                        class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-sm font-medium rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L19.345 19.5A2.25 2.25 0 0 1 17.1 21.75H6.9A2.25 2.25 0 0 1 4.655 19.5L3.772 5.79m15.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.82 0C9.06 1.72 8.15 2.704 8.15 3.884V4.8m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
                         Reset
                     </button>
                 </div>
@@ -183,15 +186,19 @@
                             </span>
                             <div class="flex items-center gap-2">
                                 <button wire:click="decreaseQuantity({{ $item['product_id'] }})"
-                                    class="w-8 h-8 rounded-lg bg-gray-200 dark:bg-gray-600 hover:bg-white dark:hover:bg-gray-500 text-gray-700 dark:text-white font-medium transition-colors duration-200">
-                                    -
+                                    class="w-8 h-8 rounded-lg bg-gray-200 dark:bg-gray-600 hover:bg-white dark:hover:bg-gray-500 text-gray-700 dark:text-white font-medium transition-colors duration-200 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+                                    </svg>
                                 </button>
                                 <span class="w-10 text-center font-semibold text-gray-800 dark:text-white">
                                     {{ $item['quantity'] }}
                                 </span>
                                 <button wire:click="increaseQuantity({{ $item['product_id'] }})"
-                                    class="w-8 h-8 rounded-lg bg-green-500 hover:bg-green-600 text-white font-medium transition-colors duration-200">
-                                    +
+                                    class="w-8 h-8 rounded-lg bg-green-500 hover:bg-green-600 text-white font-medium transition-colors duration-200 flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                    </svg>
                                 </button>
                             </div>
                         </div>
@@ -218,10 +225,8 @@
                     class="w-full mt-4 py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-green-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 {{ count($order_items) === 0 ? 'opacity-50 cursor-not-allowed' : '' }}"
                     {{ count($order_items) === 0 ? 'disabled' : '' }}>
                     <div class="flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
-                            </path>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 1 0 0 6m9-6a3 3 0 1 0 0 6M7.5 14.25h9m-12 0H5.25m11.25 0l3.22-8.05A1.125 1.125 0 0 0 18.469 5.25H5.108M7.5 21h9" />
                         </svg>
                         Checkout
                     </div>
@@ -245,7 +250,10 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button type="button" class="px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gray-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800" x-on:click="cartOpen = true">
+                <button type="button" class="px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gray-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 flex items-center gap-2" x-on:click="cartOpen = true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 1 0 0 6m9-6a3 3 0 1 0 0 6M7.5 14.25h9m-12 0H5.25m11.25 0l3.22-8.05A1.125 1.125 0 0 0 18.469 5.25H5.108M7.5 21h9" />
+                    </svg>
                     Lihat
                 </button>
                 <button type="button" wire:click="$set('showCheckoutModal', true)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-green-300/70 ring-offset-2 ring-offset-white dark:ring-offset-gray-800 {{ count($order_items) === 0 ? 'opacity-50 cursor-not-allowed' : '' }}" {{ count($order_items) === 0 ? 'disabled' : '' }}>
